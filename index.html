@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171b4d">
+  <meta name="description" content="یک بازی فضایی شاد برای یادگیری و تمرین جدول ضرب">
+  <title>ستاره‌دزدها | مأموریت نجات کهکشان</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="خانه">
+      <span class="brand-icon">🚀</span><span>ستاره‌دزدها</span>
+    </a>
+    <div class="top-stats">
+      <span class="stat">🪙 <b id="coinCount">۰</b></span>
+      <span class="stat">⭐ <b id="starCount">۰</b></span>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">🚨 مأموریت فضایی شروع شد!</div>
+          <h1>کهکشان به<br><span>قهرمان</span> نیاز دارد!</h1>
+          <p>ضربولو ستاره‌های سیاره‌ها را دزدیده. با حل معماهای جدول ضرب، ستاره‌ها را نجات بده!</p>
+          <button class="primary big" id="dailyBtn">🎯 شروع مأموریت امروز</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="planet planet-a"></div><div class="planet planet-b"></div>
+          <div class="astronaut">🧑‍🚀</div><div class="monster">👾</div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">انتخاب کن و پرواز کن</span><h2>ماجراجویی‌ها</h2></div></div>
+      <div class="mode-grid">
+        <button class="mode-card daily" id="dailyCard"><span class="mode-emoji">🎯</span><b>مأموریت روزانه</b><small>۱۰ سؤال برای قهرمان امروز</small><span class="card-arrow">←</span></button>
+        <button class="mode-card planets" id="planetCard"><span class="mode-emoji">🪐</span><b>فتح سیاره‌ها</b><small>جدول‌ها را یکی‌یکی فتح کن</small><span class="card-arrow">←</span></button>
+        <button class="mode-card battle" id="battleCard"><span class="mode-emoji">⚔️</span><b>نبرد با ضربولو</b><small>ببین چندتا را درست جواب می‌دهی</small><span class="card-arrow">←</span></button>
+        <button class="mode-card parent" id="parentBtn"><span class="mode-emoji">📊</span><b>گزارش والدین</b><small>پیشرفت و جدول‌های قوی‌تر</small><span class="card-arrow">←</span></button>
+      </div>
+      <div class="tip"><span>💡</span><p><b>ترفند قهرمان‌ها:</b> عجله نکن! اگر جواب را نمی‌دانی، با فکر کردن و شمردن هم می‌توانی به جواب برسی.</p></div>
+    </section>
+
+    <section id="planetScreen" class="screen">
+      <button class="back" data-home>← برگشت به خانه</button>
+      <div class="page-title"><span class="eyebrow">نقشه کهکشان</span><h1>کدام سیاره را نجات می‌دهی؟</h1><p>هر سیاره ۱۰ مرحله دارد. با تمرین، سیاره‌های بعدی باز می‌شوند.</p></div>
+      <div id="planetGrid" class="planet-grid"></div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-head">
+        <button class="back" id="quitBtn">✕ خروج</button>
+        <div class="progress-wrap"><div class="progress-label"><span id="modeLabel">مأموریت</span><b id="progressText">۱ از ۱۰</b></div><div class="progress"><i id="progressBar"></i></div></div>
+        <div class="game-lives" id="gameLives">❤️❤️❤️</div>
+      </div>
+      <div class="question-card">
+        <div class="question-kicker" id="questionKicker">معمای فضایی</div>
+        <div class="question" id="question">۴ × ۵ = ؟</div>
+        <p id="questionHint">جواب درست را انتخاب کن!</p>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <button id="hintBtn" class="hint-btn">💡 یه راهنمایی بده</button>
+      </div>
+      <div class="game-mascot">🧑‍🚀 <span>تو می‌تونی، قهرمان!</span></div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <div class="eyebrow">مأموریت به پایان رسید</div>
+        <h1 id="resultTitle">آفرین قهرمان!</h1>
+        <p id="resultMessage">تو چند ستاره را نجات دادی.</p>
+        <div class="result-numbers">
+          <div><b id="resultCorrect">۰</b><small>پاسخ درست</small></div>
+          <div><b id="resultCoins">۰</b><small>سکه جایزه</small></div>
+          <div><b id="resultStars">۰</b><small>ستاره</small></div>
+        </div>
+        <button class="primary big" id="againBtn">🚀 یک مأموریت دیگر</button>
+        <button class="secondary" data-home>بازگشت به خانه</button>
+      </div>
+    </section>
+
+    <section id="parentScreen" class="screen">
+      <button class="back" data-home>← برگشت به خانه</button>
+      <div class="page-title"><span class="eyebrow">اتاق فرمان خانواده</span><h1>گزارش قهرمان</h1><p>تمرین منظم از سرعت مهم‌تر است.</p></div>
+      <div class="report-grid">
+        <div class="report-box"><span>🎮</span><b id="totalGames">۰</b><small>جلسه تمرین</small></div>
+        <div class="report-box"><span>✅</span><b id="totalCorrect">۰</b><small>پاسخ درست</small></div>
+        <div class="report-box"><span>🪙</span><b id="reportCoins">۰</b><small>سکه جمع‌شده</small></div>
+        <div class="report-box"><span>🔥</span><b id="streakDays">۰</b><small>روز تمرین پیاپی</small></div>
+      </div>
+      <div class="report-panel"><h2>وضعیت جدول‌ها</h2><p class="muted">هرچه تمرین‌های درست بیشتری انجام شود، تسلط بیشتر می‌شود.</p><div id="masteryList"></div></div>
+      <button class="secondary danger" id="resetBtn">پاک کردن همه اطلاعات بازی</button>
+    </section>
+  </main>
+  <footer>ساخته‌شده برای قهرمان‌های کوچک کهکشان ✨</footer>
+  <script src="./app.js"></script>
+</body>
+</html>
